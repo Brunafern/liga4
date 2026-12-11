@@ -6,7 +6,6 @@ import 'package:lig4/models/player.dart';
 import 'package:lig4/models/tabuleiro.dart';
 
 void main() {
-  // Semente fixa: o desempate aleatorio nao deixa o teste instavel.
   Cpu novaCpu({int profundidade = 5}) =>
       Cpu(profundidade: profundidade, aleatorio: Random(7));
 
@@ -31,11 +30,9 @@ void main() {
 
   test('vencer vale mais do que bloquear', () {
     final tabuleiro = Tabuleiro()
-      // CPU com tres na vertical da coluna 6.
       ..soltarFicha(6, Player.cpu)
       ..soltarFicha(6, Player.cpu)
       ..soltarFicha(6, Player.cpu)
-      // Humano com tres na horizontal da linha de baixo.
       ..soltarFicha(1, Player.humano)
       ..soltarFicha(2, Player.humano)
       ..soltarFicha(3, Player.humano);
@@ -79,9 +76,6 @@ void main() {
   });
 
   test('abre na regiao central, nunca nas bordas', () {
-    // Num tabuleiro vazio as colunas 2, 3 e 4 empatam nesta profundidade, e o
-    // desempate e sorteado. O que importa e nao abrir na borda, que participa
-    // de menos alinhamentos.
     for (final semente in [1, 3, 7, 11, 23]) {
       final escolha = Cpu(
         profundidade: 5,

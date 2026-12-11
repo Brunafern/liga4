@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:lig4/models/player.dart';
 import 'package:lig4/ui/cores.dart';
 
-/// Uma casa do tabuleiro: ficha de um jogador ou buraco vazio.
 class Ficha extends StatelessWidget {
   const Ficha({
     required this.ocupante,
@@ -11,13 +10,10 @@ class Ficha extends StatelessWidget {
     super.key,
   });
 
-  /// Quem ocupa a casa, ou `null` quando ela esta vazia.
   final Player? ocupante;
 
-  /// Faz parte da sequencia de quatro que venceu a partida.
   final bool destacada;
 
-  /// Foi a ultima ficha jogada.
   final bool ultima;
 
   @override

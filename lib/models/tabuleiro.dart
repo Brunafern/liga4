@@ -1,11 +1,6 @@
 import 'package:lig4/models/player.dart';
 import 'package:lig4/models/posicao.dart';
 
-/// Tabuleiro do Lig 4.
-///
-/// Grade de 7 colunas por 6 linhas, totalizando 42 espacos, conforme o
-/// enunciado. Cada jogador dispoe de 21 fichas, que e exatamente metade dos
-/// espacos, entao as fichas nunca acabam antes do tabuleiro encher.
 class Tabuleiro {
   Tabuleiro()
     : _casas = List.generate(
@@ -21,15 +16,12 @@ class Tabuleiro {
   static const int espacos = linhas * colunas;
   static const int fichasPorJogador = espacos ~/ 2;
 
-  /// Quantas fichas alinhadas encerram a partida.
   static const int alinhamentoVencedor = 4;
 
   final List<List<Player?>> _casas;
 
-  /// Quem ocupa a casa, ou `null` quando ela esta vazia.
   Player? em(int linha, int coluna) => _casas[linha][coluna];
 
-  /// Numero de fichas ja jogadas por [jogador].
   int fichasJogadasPor(Player jogador) {
     var total = 0;
     for (final linha in _casas) {
@@ -40,15 +32,12 @@ class Tabuleiro {
     return total;
   }
 
-  /// Fichas que [jogador] ainda tem na mao.
   int fichasRestantesDe(Player jogador) =>
       fichasPorJogador - fichasJogadasPor(jogador);
 
-  /// Uma coluna aceita ficha enquanto existir e tiver a casa do topo livre.
   bool colunaDisponivel(int coluna) =>
       coluna >= 0 && coluna < colunas && _casas[0][coluna] == null;
 
-  /// Colunas que ainda aceitam ficha, da esquerda para a direita.
   List<int> get colunasDisponiveis => [
     for (var coluna = 0; coluna < colunas; coluna++)
       if (colunaDisponivel(coluna)) coluna,
@@ -56,10 +45,6 @@ class Tabuleiro {
 
   bool get estaCheio => colunasDisponiveis.isEmpty;
 
-  /// Solta uma ficha de [jogador] na [coluna].
-  ///
-  /// A ficha para na linha mais baixa ainda livre, como manda o enunciado.
-  /// Devolve a posicao onde ela parou, ou `null` se a coluna estiver cheia.
   Posicao? soltarFicha(int coluna, Player jogador) {
     if (coluna < 0 || coluna >= colunas || !colunaDisponivel(coluna)) {
       return null;
@@ -74,7 +59,6 @@ class Tabuleiro {
     return null;
   }
 
-  /// Remove a ficha mais alta da [coluna]. Usado pela busca da CPU.
   void desfazer(int coluna) {
     for (var linha = 0; linha < linhas; linha++) {
       if (_casas[linha][coluna] != null) {
@@ -84,8 +68,6 @@ class Tabuleiro {
     }
   }
 
-  /// As quatro direcoes de alinhamento: horizontal, vertical e as duas
-  /// diagonais. A varredura cobre os dois sentidos de cada uma.
   static const List<List<int>> _direcoes = [
     [0, 1],
     [1, 0],
@@ -93,7 +75,6 @@ class Tabuleiro {
     [1, -1],
   ];
 
-  /// A sequencia vencedora que passa por [posicao], ou `null` se nao houver.
   List<Posicao>? linhaVencedoraEm(Posicao posicao) {
     final jogador = _casas[posicao.linha][posicao.coluna];
     if (jogador == null) return null;
@@ -123,7 +104,6 @@ class Tabuleiro {
     return null;
   }
 
-  /// Varre o tabuleiro inteiro procurando um alinhamento de [jogador].
   List<Posicao>? linhaVencedoraDe(Player jogador) {
     for (var linha = 0; linha < linhas; linha++) {
       for (var coluna = 0; coluna < colunas; coluna++) {
@@ -138,7 +118,6 @@ class Tabuleiro {
   bool _dentro(int linha, int coluna) =>
       linha >= 0 && linha < linhas && coluna >= 0 && coluna < colunas;
 
-  /// Copia independente, para a CPU simular jogadas sem alterar a partida.
   Tabuleiro copiar() => Tabuleiro._([
     for (final linha in _casas) List<Player?>.of(linha),
   ]);

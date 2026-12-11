@@ -1,20 +1,15 @@
 import 'package:lig4/models/player.dart';
 
-/// Em que ponto a partida esta.
 enum SituacaoPartida {
-  /// Partida em andamento, aguardando a jogada da vez.
   emAndamento,
 
-  /// Alguem alinhou quatro fichas.
   vitoria,
 
-  /// Os 42 espacos foram preenchidos sem nenhum alinhamento.
   empate;
 
   bool get encerrada => this != SituacaoPartida.emAndamento;
 }
 
-/// Placar acumulado entre partidas.
 class Placar {
   const Placar({this.vitoriasDoHumano = 0, this.vitoriasDaCpu = 0, this.empates = 0});
 

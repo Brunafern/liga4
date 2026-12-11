@@ -3,11 +3,6 @@ import 'dart:math';
 import 'package:lig4/models/player.dart';
 import 'package:lig4/models/tabuleiro.dart';
 
-/// Escolhe a jogada da CPU com busca minimax e poda alfa-beta.
-///
-/// A CPU olha [profundidade] jogadas a frente. Quando nenhuma jogada se
-/// destaca, sorteia entre as empatadas, para as partidas nao ficarem todas
-/// iguais.
 class Cpu {
   Cpu({this.profundidade = 5, Random? aleatorio})
     : _aleatorio = aleatorio ?? Random();
@@ -17,10 +12,8 @@ class Cpu {
 
   static const int _vitoria = 1000000;
 
-  /// Pontuacao de uma janela de 4 casas conforme quantas fichas ja tem.
   static const Map<int, int> _pesoPorQuantidade = {2: 10, 3: 100};
 
-  /// A coluna onde a CPU vai jogar, ou `null` se o tabuleiro estiver cheio.
   int? escolherColuna(Tabuleiro tabuleiro) {
     final disponiveis = tabuleiro.colunasDisponiveis;
     if (disponiveis.isEmpty) return null;
@@ -51,7 +44,6 @@ class Cpu {
     return melhores[_aleatorio.nextInt(melhores.length)];
   }
 
-  /// Colunas centrais primeiro: a poda alfa-beta corta mais ramos assim.
   List<int> _ordenarPeloCentro(List<int> colunas) {
     const centro = Tabuleiro.colunas ~/ 2;
     return [...colunas]
@@ -105,10 +97,6 @@ class Cpu {
     return melhor;
   }
 
-  /// Heuristica: soma o valor de todas as janelas de 4 casas do tabuleiro.
-  ///
-  /// Janelas da CPU contam positivo, as do humano negativo. A coluna central
-  /// recebe um bonus porque participa de mais alinhamentos.
   int _avaliar(Tabuleiro tabuleiro) {
     var nota = 0;
 
@@ -169,7 +157,6 @@ class Cpu {
       if (casa == Player.humano) doHumano++;
     }
 
-    // Janela disputada nao vale nada para nenhum lado.
     if (daCpu > 0 && doHumano > 0) return 0;
     if (daCpu > 0) return _pesoPorQuantidade[daCpu] ?? 0;
     if (doHumano > 0) return -(_pesoPorQuantidade[doHumano] ?? 0);

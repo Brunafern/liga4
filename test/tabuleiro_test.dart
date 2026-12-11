@@ -86,7 +86,6 @@ void main() {
     test('diagonal subindo para a direita', () {
       final tabuleiro = Tabuleiro();
 
-      // Degraus de apoio para a diagonal se formar.
       tabuleiro.soltarFicha(1, Player.cpu);
       tabuleiro.soltarFicha(2, Player.cpu);
       tabuleiro.soltarFicha(2, Player.cpu);
@@ -142,8 +141,6 @@ void main() {
   });
 
   group('empate', () {
-    /// Sequencia de colunas que preenche os 42 espacos sem nenhum alinhamento,
-    /// com o humano comecando e os jogadores alternando a cada ficha.
     const sequenciaDeEmpate = [
       4, 3, 4, 0, 5, 6, 4, 2, 0, 3, 0, 6, 0, 3, 3, 6, 5, 2, 1, 1, 2,
       4, 6, 2, 4, 0, 5, 4, 0, 3, 6, 3, 1, 2, 6, 1, 2, 5, 5, 5, 1, 1,

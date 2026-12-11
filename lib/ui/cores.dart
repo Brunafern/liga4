@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:lig4/models/player.dart';
 
-/// Paleta do jogo. O enunciado fixa vermelho para o humano e azul para a CPU.
 abstract final class Cores {
   static const Color vermelho = Color(0xFFD32F2F);
   static const Color vermelhoEscuro = Color(0xFF8E1B1B);

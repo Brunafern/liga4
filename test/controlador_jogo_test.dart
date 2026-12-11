@@ -47,14 +47,12 @@ void main() {
     }
     final antes = controlador.tabuleiro.fichasJogadasPor(Player.humano);
 
-    // Coluna inexistente nao muda nada.
     await controlador.jogarNaColuna(Tabuleiro.colunas);
 
     expect(controlador.tabuleiro.fichasJogadasPor(Player.humano), antes);
   });
 
   test('reconhece a vitoria do humano e soma no placar', () async {
-    // A CPU empilha na coluna 6 e nao atrapalha o alinhamento do humano.
     final controlador = ControladorJogo(
       repositorio: repositorio,
       cpu: _CpuNaColuna(6),
@@ -168,10 +166,6 @@ void main() {
   });
 }
 
-/// Adversario previsivel: empilha sempre na mesma coluna.
-///
-/// Mantem a alternancia de turnos sem interferir no que o humano monta nas
-/// colunas da esquerda, o que isola o cenario sob teste.
 class _CpuNaColuna extends Cpu {
   _CpuNaColuna(this.coluna) : super(profundidade: 1);
 

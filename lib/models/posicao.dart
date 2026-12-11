@@ -1,8 +1,5 @@
 import 'package:meta/meta.dart';
 
-/// Uma casa do tabuleiro.
-///
-/// A linha 0 e a do topo e a linha 5 e a do fundo, onde as fichas se apoiam.
 @immutable
 class Posicao {
   const Posicao(this.linha, this.coluna);
